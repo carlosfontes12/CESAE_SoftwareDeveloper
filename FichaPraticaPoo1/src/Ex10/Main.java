@@ -4,10 +4,9 @@ public class Main {
 
     public static void main(String[] args) {
 
-        ContaBancaria conta1 = new ContaBancaria("45454545454545554555", "Carlos Fontes");
-        ContaBancaria conta2 = new ContaBancaria("12511515155515555115", "Andre Pereira");
-        ContaBancaria conta3 = new ContaBancaria("87855456464846516545", "Sando Nascimento");
-
+        ContaBancaria conta1 = new ContaBancaria("11111111111111111111", "Carlos Fontes");
+        ContaBancaria conta2 = new ContaBancaria("222222222222222222222", "Andre Pereira");
+        ContaBancaria conta3 = new ContaBancaria("333333333333333333333", "Sando Nascimento");
 
         System.out.println("===== DEPOSITO =====");
         conta1.depositar(3500);
@@ -30,28 +29,16 @@ public class Main {
         conta2.levantar(4000);
         conta3.levantar(4000);
 
-        System.out.println("TRANSFERENCIA");
+        System.out.println("===== TRANSFERENCIA =====");
 
-        conta1.transferencia("45454545454545554555", 500);
-        conta2.transferencia("12511515155515555115", 350);
-        conta3.transferencia("87855456464846516545", 150);
+        conta1.transferencia(conta2, 500);
+        conta2.transferencia(conta3, 350);
+        conta3.transferencia(conta1, 150);
 
-        System.out.println(conta1.getSaldo());
-        System.out.println(conta2.getSaldo());
-        System.out.println(conta3.getSaldo());
-
-        System.out.println("=================");
-
-        conta1.transferencia("45454545454545554555", 3500);
-        conta2.transferencia("12511515155515555115", 3050);
-        conta3.transferencia("87855456464846516545", 2500);
-
-        System.out.println(conta1.getSaldo());
-        System.out.println(conta2.getSaldo());
-        System.out.println(conta3.getSaldo());
-
-
-
+        System.out.println("==== DADOS ATUALIZADOS ====");
+        System.out.println("Conta1: " + conta1.getSaldo());
+        System.out.println("Conta2: " + conta2.getSaldo());
+        System.out.println("Conta3: " + conta3.getSaldo());
 
     }
 }
